@@ -1,4 +1,5 @@
-<?php   
+<?php
+
 /**
  * @var string $page_title
  * @var int $plays_this_month
@@ -16,38 +17,50 @@
 <?php view('partials/document-head', [
     'page_title' => $page_title,
     'stylesheet' => '/styles/admin.css',
-]);?>
+]); ?>
 
 <body>
-    <h1><?=e($page_title)?></h1>
-        <nav>
-            <ul>
-                <li><a href="/admin/members">Members</a></li>
-                <li><a href="/admin/venues">Venues</a></li>
-                <li><a href="/admin">Log Out</a></li>
-            </ul>
-        </nav>
+    <h1><?= e($page_title) ?></h1>
+    <nav>
+        <ul>
+            <li><a href="/admin/members">Members</a></li>
+            <li><a href="/admin/venues">Venues</a></li>
+            <li><a href="/admin">Log Out</a></li>
+        </ul>
+    </nav>
 
-        <main>
+    <main>
 
-            <p>Plays this month: <?=e($plays_this_month)?></p>
-            <p>Plays last month: <?=e($plays_last_month)?></p>
+        <div class="stat-row">
+            <p class="stat">Plays this month: <?= e($plays_this_month) ?></p>
+            <p class="stat">Plays last month: <?= e($plays_last_month) ?></p>
 
-            <p>Average plays (Standard): <?=e($avg_plays_standard)?></p>
-            <p>Average plays (Premium): <?=e($avg_plays_premium)?></p>
+            <p class="stat">Average plays (Standard): <?= e($avg_plays_standard) ?></p>
+            <p class="stat">Average plays (Premium): <?= e($avg_plays_premium) ?></p>
+        </div>
 
-            <ul>
-                <?php foreach ($plays_by_day as $day => $plays) { ?>
-                    <li><?=e($day)?>: <?=e($plays)?></li>
-                <?php } ?>
-            </ul>
+        <div class="two-col">
+            <div>
+                <h2>Plays by Day</h2>
+                <ul class="stat-list">
+                    <?php foreach ($plays_by_day as $day => $plays) { ?>
+                        <li><?= e($day) ?>: <?= e($plays) ?></li>
+                    <?php } ?>
+                </ul>
+            </div>
 
-            <ul>
-                <?php foreach ($top_games as $game) { ?>
-                    <li><?=e($game['name'])?>: <?=e($game['plays'])?></li>
-                <?php } ?>
-            </ul>
+                <div>
+                    <h2>Top Games</h2>
+                    <ul class="stat-list">
+                        <?php foreach ($top_games as $game) { ?>
+                            <li><?= e($game['name']) ?>: <?= e($game['plays']) ?></li>
+                        <?php } ?>
+                    </ul>
+                </div>
+        </div>
 
-        </main>
+
+    </main>
 </body>
+
 </html>

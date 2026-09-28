@@ -1,0 +1,233 @@
+/* ---------- Base ---------- */
+
+:root {
+    --color-bg: #fdfcf7;
+    --color-surface: #ffffff;
+    --color-border: #e5ddd3;
+    --color-text: #190d05;
+    --color-text-muted: #79624e;
+    --color-accent: #d11d04;
+    --color-accent-soft: #fbe6e2;
+    --radius: 8px;
+    --spacing: 1.25rem;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.5;
+}
+
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 var(--spacing) 3rem;
+}
+
+h1 {
+    padding: 2rem var(--spacing) 0;liter
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+    text-align: center;
+}
+
+h2 {
+    margin-top: 2rem;
+    font-size: 1.25rem;
+    color: var(--color-text);
+}
+
+/* ---------- Nav ---------- */
+
+nav {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0 var(--spacing);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0.9rem 0;
+}
+
+nav a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+nav a:hover {
+    color: var(--color-accent);
+}
+
+/* ---------- Cards (shared surface for tables, details, stats) ---------- */
+
+table,
+details,
+.stat {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+/* ---------- Tables (Members page) ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.95rem;
+}
+
+th {
+    color: var(--color-text-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ---------- Details / Summary (Venues page) ---------- */
+
+details {
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+details ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.25rem;
+}
+
+/* ---------- Plain stat text (Dashboard, before bars) ---------- */
+
+.stat {
+    display: inline-block;
+    padding: 0.9rem 1.2rem;
+    margin: 0.4rem 0.6rem 0.4rem 0;
+}
+
+/* ---------- Lists in general ---------- */
+
+main ul {
+    padding-left: 1.25rem;
+}
+
+/* ---------- Forms (Login, filters) ---------- */
+
+form div {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    max-width: 320px;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 1rem;
+}
+
+button {
+    background-color: var(--color-accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0.65rem 1.4rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* ---------- Login page ---------- */
+
+body.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.login-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 360px;
+}
+
+.login-card h1 {
+    padding: 0;
+    margin: 0 0 1.5rem;
+    font-size: 1.5rem;
+}
+
+/* ---------- Dashboard ---------- */
+
+.stat-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.stat-row .stat {
+    flex: 1;
+    margin: 0.5rem;
+    text-align: center;
+    border: 2px solid var(--color-border);
+}
+
+.stat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 1rem;
+}
+
+.two-col {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.two-col > div {
+
+}
