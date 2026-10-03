@@ -66,3 +66,23 @@ CREATE INDEX idx_venues_province ON venues (province);
 --     you mean; I read this file in December to understand your design.
 --
 -- ===========================================================================
+
+CREATE TABLE administrators (
+
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    email     TEXT NOT NULL UNIQUE,
+    digest    TEXT NOT NULL,
+    last_login_at TEXT,
+    current_login_at TEXT
+);
+
+CREATE TABLE members (
+
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    full_name TEXT NOT NULL,
+    email     TEXT NOT NULL UNIQUE,
+    cellphone TEXT, 
+    current_plan TEXT NOT NULL,
+    date_of_enrollment TEXT NOT NULL
+  
+);
