@@ -86,3 +86,29 @@ CREATE TABLE members (
     date_of_enrollment TEXT NOT NULL
   
 );
+
+CREATE TABLE plays (
+    
+    id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    game_id INTEGER NOT NULL REFERENCES games(id),
+    venue_id INTEGER NOT NULL REFERENCES venues(id),
+    date    TEXT NOT NULL
+
+);
+
+CREATE TABLE scores (
+
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    play_id INTEGER NOT NULL REFERENCES plays(id),
+    member_id INTEGER NOT NULL REFERENCES members(id),
+    score INTEGER NOT NULL
+
+);
+
+CREATE TABLE featured (
+
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    venue_id INTEGER NOT NULL REFERENCES venues(id),
+    game_id INTEGER NOT NULL REFERENCES games(id),
+    UNIQUE (venue_id, game_id)
+);
