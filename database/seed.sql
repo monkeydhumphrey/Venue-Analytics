@@ -461,7 +461,7 @@ INSERT INTO members (full_name, email, cellphone, current_plan, date_of_enrollme
     ('Henry Johnson', 'henry.johnson@telus.net', '514-844-1878', 'standard', '2023-11-07'),
     ('Camila Kovacs', 'camila.kovacs@icloud.com', '825-321-7818', 'premium', '2026-05-26');
 
-    INSERT INTO plays (game_id, venue_id, date) VALUES
+INSERT INTO plays (game_id, venue_id, date) VALUES
     (150, 9, '2026-09-02'),
     (138, 61, '2026-10-22'),
     (83, 3, '2026-11-24'),
