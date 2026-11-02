@@ -66,10 +66,13 @@ FROM plays;
 
 SELECT games.title, COUNT(*) AS play_count
 FROM plays JOIN games ON plays.game_id = games.id
-WHERE strftime('%m', plays.date) = '10'
-GROUP BY games.title
+WHERE strftime('%Y-%m', plays.date) = '2026-10'
+GROUP BY games.title, games.id
 ORDER BY play_count DESC
-LIMIT 5;
+HAVING COUNT (*) >= (
+
+	
+)
 	
 
 

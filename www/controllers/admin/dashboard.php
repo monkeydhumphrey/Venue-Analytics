@@ -1,10 +1,23 @@
 <?php
 
-$plays_this_month = 250;
-$plays_last_month = 300;
+require path_to('queries/DatabaseQueries.php');
 
-$avg_plays_standard = 3.5;
-$avg_plays_premium = 7.5;
+$queries = new DatabaseQueries();
+$totals = $queries->plays_this_vs_last_month();
+$plays_this_month = $totals['this_month'];
+$plays_last_month = $totals['last_month'];
+
+
+// $plays_this_month = 250;
+// $plays_last_month = 300;
+
+$plan_avgs = $queries->avg_plays_by_plan();
+$avg_plays_standard = $plan_avgs['standard_avg'];
+$avg_plays_premium = $plan_avgs['premium_avg'];
+
+
+// $avg_plays_standard = 3.5;
+// $avg_plays_premium = 7.5;
 
 $plays_by_day = [
     'Monday' => 50,
