@@ -19,25 +19,46 @@ $avg_plays_premium = $plan_avgs['premium_avg'];
 // $avg_plays_standard = 3.5;
 // $avg_plays_premium = 7.5;
 
+// $plays_by_day = [
+//     'Monday' => 50,
+//     'Tuesday' => 40,
+//     'Wednesday' => 0,
+//     'Thursday' => 35,
+//     'Friday' => 60,
+//     'Saturday' => 70,
+//     'Sunday' => 30
+// ];
+
+$day_counts = $queries->plays_by_day_of_week();
 $plays_by_day = [
-    'Monday' => 50,
-    'Tuesday' => 40,
-    'Wednesday' => 0,
-    'Thursday' => 35,
-    'Friday' => 60,
-    'Saturday' => 70,
-    'Sunday' => 30
+    'Monday' => $day_counts['monday'],
+    'Tuesday' => $day_counts['tuesday'],
+    'Wednesday' => $day_counts['wednesday'],
+    'Thursday' => $day_counts['thursday'],
+    'Friday' => $day_counts['friday'],
+    'Saturday' => $day_counts['saturday'],
+    'Sunday' => $day_counts['sunday']
 ];
 
-$top_games = [
-    ['name' => 'Tetris', 'plays' => 120],
-    ['name' => 'Pac-Man', 'plays' => 100],
-    ['name' => 'Space Invaders', 'plays' => 80],
-    ['name' => 'Donkey Kong', 'plays' => 60],
-    ['name' => 'Galaga', 'plays' => 50],
-    ['name' => 'Asteroids', 'plays' => 50]
 
-];
+// $top_games = [
+//     ['name' => 'Tetris', 'plays' => 120],
+//     ['name' => 'Pac-Man', 'plays' => 100],
+//     ['name' => 'Space Invaders', 'plays' => 80],
+//     ['name' => 'Donkey Kong', 'plays' => 60],
+//     ['name' => 'Galaga', 'plays' => 50],
+//     ['name' => 'Asteroids', 'plays' => 50]
+
+// ];
+
+$top_games_raw = $queries->top_five_games();
+$top_games = [];
+
+foreach ($top_games_raw as $row) {
+    $top_games[] = [
+        'name' => $row['title'], 'plays' => $row['play_count']
+    ];
+}
 
 view ('admin/dashboard', [
     'page_title' => 'Dashboard',
