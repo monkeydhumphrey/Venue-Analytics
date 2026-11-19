@@ -96,7 +96,7 @@ class DatabaseQueries
         $this_month = date('Y-m');
 
         return $this->db_helper->run(
-            
+
             "SELECT games.title, COUNT(*) AS play_count
          FROM plays
          JOIN games ON plays.game_id = games.id
@@ -116,6 +116,74 @@ class DatabaseQueries
          )
          ORDER BY play_count DESC, games.title ASC",
             [$this_month, $this_month]
+        )->fetchAll();
+    }
+
+    public function venues_with_featured_games()
+    {
+        return $this->db_helper->run(
+
+            "SELECT venues.id, venues.name, venues.province, games.id AS game_id, games.title AS game_title
+         FROM venues
+         LEFT JOIN featured ON featured.venue_id = venues.id
+         LEFT JOIN games ON games.id = featured.game_id
+         ORDER BY venues.province, venues.name"
+        )->fetchAll();
+    }
+
+    public function all_games()
+    {
+        return $this->db_helper->run(
+            "SELECT id, title FROM games ORDER BY title"
+        )->fetchAll();
+    }
+
+    public function count_featured_games($venue_id)
+    {
+        $result = $this->db_helper->run(
+            "SELECT COUNT(*) AS total FROM featured WHERE venue_id = ?",
+            [$venue_id]
+        )->fetch();
+
+        return $result['total'];
+    }
+
+    public function is_game_already_featured($venue_id, $game_id)
+    {
+        $result = $this->db_helper->run(
+            "SELECT COUNT(*) AS total FROM featured WHERE venue_id = ? AND game_id = ?",
+            [$venue_id, $game_id]
+        )->fetch();
+
+        return $result['total'] > 0;
+    }
+
+    public function add_featured_game($venue_id, $game_id)
+    {
+        $this->db_helper->run(
+            "INSERT INTO featured (venue_id, game_id) VALUES (?, ?)",
+            [$venue_id, $game_id]
+        );
+    }
+
+    public function remove_featured_game($venue_id, $game_id)
+    {
+        $this->db_helper->run(
+            "DELETE FROM featured WHERE venue_id = ? AND game_id = ?",
+            [$venue_id, $game_id]
+        );
+    }
+
+    public function all_members_with_play_counts()
+    {
+        return $this->db_helper->run(
+            "SELECT members.id, members.full_name, members.email, members.cellphone,
+                members.current_plan, members.date_of_enrollment,
+                COUNT(scores.id) AS play_count
+         FROM members
+         LEFT JOIN scores ON scores.member_id = members.id
+         GROUP BY members.id
+         ORDER BY members.full_name"
         )->fetchAll();
     }
 }

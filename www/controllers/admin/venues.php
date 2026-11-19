@@ -1,35 +1,38 @@
 <?php
 
-$venues = [
-    [
-        'name_location' => 'Downtown Sports Complex',
-        'province' => 'Alberta',
-        'featured_games' => ['tetris', 'pong', 'pacman'],
-    ],
-    [
-        'name_location' => 'Uptown Recreation Center',
-        'province' => 'British Columbia',
-        'featured_games' => ['donkey kong', 'frogger'],
-    ],
-    [
-        'name_location' => 'Suburban Arcade',
-        'province' => 'Ontario',
-        'featured_games' => [],
-    ],
-    [
-        'name_location' => 'City Gaming Hub',
-        'province' => 'Quebec',
-        'featured_games' => ['street fighter'],
-    ],  
-    [
-        'name_location' => 'Riverside Playhouse',
-        'province' => 'Alberta',
-        'featured_games' => ['mario kart', 'metroid'],
-    ],
-];
+require path_to('queries/DatabaseQueries.php');
+
+$queries = new DatabaseQueries();
+$rows = $queries->venues_with_featured_games();
+$all_games = $queries->all_games();
+
+$venues_by_id = [];
+foreach ($rows as $row) {
+    $id = $row['id'];
+
+    if (!isset($venues_by_id[$id])) {
+        $venues_by_id[$id] = [
+            'id' => $id,
+            'name_location' => $row['name'],
+            'province' => $row['province'],
+            'featured_games' => [],
+        ];
+    }
+
+    if ($row['game_title'] !== null) {
+
+        $venues_by_id[$id]['featured_games'][] = [
+            'id' => $row['game_id'],
+            'title' => $row['game_title'],
+        ];
+    }
+}
+
+$venues = array_values($venues_by_id);
+
 
 $grouped_venues = [];
-foreach ($venues as $venue) { 
+foreach ($venues as $venue) {
     $province = $venue['province'];
 
     if (!isset($grouped_venues[$province])) {
@@ -42,5 +45,5 @@ foreach ($venues as $venue) {
 view('admin/venues', [
     'page_title' => 'Venue Data',
     'grouped_venues' => $grouped_venues,
+    'all_games' => $all_games,
 ]);
-

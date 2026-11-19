@@ -1,42 +1,21 @@
 <?php
 
-$members = [
-    [
-        'full_name' => 'Lebron Pratt',
-        'email' => 'lebron.pratt@example.com',
-        'cell_phone'=> '587-324-2424',
-        'plan'=> 'premium',
-        'enrolled_on'=> '2023-02-14',
-        'play_count'=> 30,
-    ],
+require path_to('queries/DatabaseQueries.php');
 
-    [
-        'full_name' => 'Jordan James',
-        'email' => 'jordan.james@example.com',
-        'cell_phone'=> null,
-        'plan'=> 'standard',
-        'enrolled_on'=> '2023-02-14',
-        'play_count'=> 41,
-    ],
+$queries = new DatabaseQueries();
+$rows = $queries->all_members_with_play_counts();
 
-    [
-        'full_name' => 'James Harden',
-        'email' => 'james.harden@example.com',
-        'cell_phone'=> '587-324-2424',
-        'plan'=> 'premium',
-        'enrolled_on'=> '2023-02-14',
-        'play_count'=> 0,
-    ],
-
-    [
-        'full_name' => 'Kevin Durant',
-        'email' => 'kevin.durant@example.com',
-        'cell_phone'=> '587-324-2424',
-        'plan'=> 'standard',
-        'enrolled_on'=> '2023-02-14',
-        'play_count'=> 27,
-    ]
-];
+$members = [];
+foreach ($rows as $row) {
+    $members[] = [
+        'full_name' => $row['full_name'],
+        'email' => $row['email'],
+        'cell_phone' => $row['cellphone'],
+        'plan' => $row['current_plan'],
+        'enrolled_on' => $row['date_of_enrollment'],
+        'play_count' => $row['play_count'],
+    ];
+}
 
 view('admin/members', [
     'page_title' => 'Member Data',
