@@ -174,16 +174,25 @@ class DatabaseQueries
         );
     }
 
-    public function all_members_with_play_counts()
+    public function all_members_with_play_counts($plan = null, $sort_direction = 'ASC')
     {
-        return $this->db_helper->run(
-            "SELECT members.id, members.full_name, members.email, members.cellphone,
-                members.current_plan, members.date_of_enrollment,
-                COUNT(scores.id) AS play_count
-         FROM members
-         LEFT JOIN scores ON scores.member_id = members.id
-         GROUP BY members.id
-         ORDER BY members.full_name"
-        )->fetchAll();
+        $sort_direction = strtoupper($sort_direction) === 'DESC' ? 'DESC' : 'ASC';
+
+        $sql = "SELECT members.id, members.full_name, members.email, members.cellphone,
+                   members.current_plan, members.date_of_enrollment,
+                   COUNT(scores.id) AS play_count
+            FROM members
+            LEFT JOIN scores ON scores.member_id = members.id";
+
+        $params = [];
+
+        if ($plan !== null) {
+            $sql .= " WHERE members.current_plan = ?";
+            $params[] = $plan;
+        }
+
+        $sql .= " GROUP BY members.id ORDER BY members.full_name $sort_direction";
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
     }
 }

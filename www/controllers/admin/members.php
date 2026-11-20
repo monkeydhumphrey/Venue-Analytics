@@ -2,9 +2,17 @@
 
 require path_to('queries/DatabaseQueries.php');
 
-$queries = new DatabaseQueries();
-$rows = $queries->all_members_with_play_counts();
+$plan = $_GET['plan'] ?? null;
+$sort_direction = $_GET['sort'] ?? 'ASC';
 
+if ($plan !== null && !in_array($plan, ['standard', 'premium'], true)) {
+    $plan = null;
+}
+
+$queries = new DatabaseQueries();
+$rows = $queries->all_members_with_play_counts($plan, $sort_direction);
+
+    
 $members = [];
 foreach ($rows as $row) {
     $members[] = [
@@ -20,4 +28,6 @@ foreach ($rows as $row) {
 view('admin/members', [
     'page_title' => 'Member Data',
     'members' => $members,
+    'selected_plan' => $plan,
+    'selected_sort' => $sort_direction,
 ]);
