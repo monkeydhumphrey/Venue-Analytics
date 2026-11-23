@@ -23,7 +23,7 @@
         <ul>
             <li><a href="/admin/dashboard">Dashboard</a></li>
             <li><a href="/admin/members">Members</a></li>
-            <li><a href="/admin">Log Out</a></li>
+            <li><a href="/admin/logout">Log Out</a></li>
         </ul>
     </nav>
 

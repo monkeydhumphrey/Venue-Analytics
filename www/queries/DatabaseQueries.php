@@ -195,4 +195,22 @@ class DatabaseQueries
 
         return $this->db_helper->run($sql, $params)->fetchAll();
     }
+
+    public function find_administrator_by_email($email)
+    {
+        return $this->db_helper
+            ->run("SELECT * FROM administrators WHERE email = ?", [$email])
+            ->fetch();
+    }
+
+    public function record_administrator_login($id)
+    {
+        $now_utc = (new DateTime('now', new DateTimeZone('UTC')))->format('Y-m-d H:i:s');
+
+
+        $this->db_helper->run(
+            "UPDATE administrators SET last_login_at = current_login_at, current_login_at = ? WHERE id = ?",
+            [$now_utc, $id]
+        );
+    }
 }

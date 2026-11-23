@@ -25,17 +25,17 @@
         <label>
             Plan:
             <select name="plan">
-                <option value="" <?= $selected_plan === null ? 'selected' : '' ?>>All</option>
-                <option value="standard" <?= $selected_plan === 'standard' ? 'selected' : '' ?>>Standard</option>
-                <option value="premium" <?= $selected_plan === 'premium' ? 'selected' : '' ?>>Premium</option>
+                <option value="" <?= e($selected_plan === null ? 'selected' : '') ?>>All</option>
+                <option value="standard" <?= e($selected_plan === 'standard' ? 'selected' : '') ?>>Standard</option>
+                <option value="premium" <?= e($selected_plan === 'premium' ? 'selected' : '') ?>>Premium</option>
             </select>
         </label>
 
         <label>
             Sort by name:
             <select name="sort">
-                <option value="ASC" <?= $selected_sort === 'ASC' ? 'selected' : '' ?>>A-Z</option>
-                <option value="DESC" <?= $selected_sort === 'DESC' ? 'selected' : '' ?>>Z-A</option>
+                <option value="ASC" <?= e($selected_sort === 'ASC' ? 'selected' : '') ?>>A-Z</option>
+                <option value="DESC" <?= e($selected_sort === 'DESC' ? 'selected' : '') ?>>Z-A</option>
             </select>
         </label>
 
@@ -46,7 +46,7 @@
         <ul>
             <li> <a href="/admin/dashboard">Dashboard</a></li>
             <li> <a href="/admin/venues">Venues</a></li>
-            <li> <a href="/admin">Log Out</a></li>
+            <li> <a href="/admin/logout">Log Out</a></li>
         </ul>
     </nav>
 

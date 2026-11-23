@@ -8,6 +8,7 @@
  * @var float $avg_plays_premium
  * @var array $plays_by_day
  * @var array $top_games
+ * @var string|null $previous_login_message
  */
 ?>
 
@@ -21,11 +22,16 @@
 
 <body>
     <h1><?= e($page_title) ?></h1>
+
+    <?php if ($previous_login_message): ?>
+        <p class="previous-login"><?= e($previous_login_message) ?></p>
+    <?php endif; ?>
+
     <nav>
         <ul>
             <li><a href="/admin/members">Members</a></li>
             <li><a href="/admin/venues">Venues</a></li>
-            <li><a href="/admin">Log Out</a></li>
+            <li><a href="/admin/logout">Log Out</a></li>
         </ul>
     </nav>
 
@@ -49,14 +55,14 @@
                 </ul>
             </div>
 
-                <div>
-                    <h2>Top Games</h2>
-                    <ul class="stat-list">
-                        <?php foreach ($top_games as $game) { ?>
-                            <li><?= e($game['name']) ?>: <?= e($game['plays']) ?></li>
-                        <?php } ?>
-                    </ul>
-                </div>
+            <div>
+                <h2>Top Games</h2>
+                <ul class="stat-list">
+                    <?php foreach ($top_games as $game) { ?>
+                        <li><?= e($game['name']) ?>: <?= e($game['plays']) ?></li>
+                    <?php } ?>
+                </ul>
+            </div>
         </div>
 
 

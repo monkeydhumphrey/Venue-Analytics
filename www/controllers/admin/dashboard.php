@@ -3,6 +3,24 @@
 require path_to('queries/DatabaseQueries.php');
 
 $queries = new DatabaseQueries();
+
+$previous_login_message = null;
+
+if (!isset($_COOKIE['previous_login_shown'])) {
+
+    $previous_login_at = $_SESSION['previous_login_at'] ?? null;
+
+    if ($previous_login_at === null) {
+        $previous_login_message = "Welcome! This is your first time logging in.";
+    } else {
+        $utc = new DateTime($previous_login_at, new DateTimeZone('UTC'));
+        $utc->setTimezone(new DateTimeZone('America/Edmonton'));
+        $previous_login_message = "You last logged in on " . $utc->format('F j, Y g:i A T') . ".";
+    }
+
+    setcookie('previous_login_shown', '1', time() + 60 * 60 * 24 * 365, '/');
+}
+
 $totals = $queries->plays_this_vs_last_month();
 $plays_this_month = $totals['this_month'];
 $plays_last_month = $totals['last_month'];
@@ -56,16 +74,18 @@ $top_games = [];
 
 foreach ($top_games_raw as $row) {
     $top_games[] = [
-        'name' => $row['title'], 'plays' => $row['play_count']
+        'name' => $row['title'],
+        'plays' => $row['play_count']
     ];
 }
 
-view ('admin/dashboard', [
+view('admin/dashboard', [
     'page_title' => 'Dashboard',
     'plays_this_month' => $plays_this_month,
     'plays_last_month' => $plays_last_month,
     'avg_plays_standard' => $avg_plays_standard,
     'avg_plays_premium' => $avg_plays_premium,
     'plays_by_day' => $plays_by_day,
-    'top_games' => $top_games
+    'top_games' => $top_games,
+    'previous_login_message' => $previous_login_message,
 ]);

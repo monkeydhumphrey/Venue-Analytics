@@ -19,10 +19,12 @@
 $router->add("GET", "/", "app/index.php");
 
 $router->add("GET", "/admin", "admin/login.php");
-$router->add("GET", "/admin/dashboard","admin/dashboard.php");
-$router->add("GET", "/admin/members","admin/members.php");
-$router->add("GET", "/admin/venues","admin/venues.php");
+$router->add("GET", "/admin/logout", "admin/logout.php");
+$router->add("GET", "/admin/dashboard","admin/dashboard.php")->restrict("/admin");
+$router->add("GET", "/admin/members","admin/members.php")->restrict("/admin");
+$router->add("GET", "/admin/venues","admin/venues.php")->restrict("/admin");
 
-$router->add("POST", "/admin/venues/:venue_id/featured", "admin/add-featured-game.php");
-$router->add("GET", "/admin/venues/:venue_id/featured/:game_id/remove", "admin/remove-featured-game.php");
+$router->add("POST", "/admin/venues/:venue_id/featured", "admin/add-featured-game.php")->restrict("/admin");
+$router->add("GET", "/admin/venues/:venue_id/featured/:game_id/remove", "admin/remove-featured-game.php")->restrict("/admin");
 
+$router->add("POST", "/admin", "admin/login.php");

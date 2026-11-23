@@ -357,7 +357,7 @@ INSERT INTO venues (name, address, city, province, postal_code, latitude, longit
 
 INSERT INTO administrators (email, digest) VALUES
 
-    ('jpratt@mtroyal.ca', '$2y$15$CpgZoBafPdP3nwWECwtybO8IM8YAe5DnYmHWRiwAbQU4yHYTb1KpS');
+    ('jpratt@mtroyal.ca', '$2y$15$nQz3GIzb7LELxQXXrWijmOqxwTvnMhVYDq8qqbBV7NVVKw/lsEdwO');
 
 INSERT INTO members (full_name, email, cellphone, current_plan, date_of_enrollment) VALUES
     ('Ella Kovacs', 'ella.kovacs@shaw.ca', '416-605-8517', 'standard', '2023-10-20'),

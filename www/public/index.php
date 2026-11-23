@@ -33,7 +33,7 @@ if (PHP_SAPI === 'cli-server') {
 }
 
 // This will be uncommented and explained later in the course:
-// session_start();
+session_start();
 
 require path_to('core/Router.php');
 
