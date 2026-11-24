@@ -112,3 +112,28 @@ CREATE TABLE featured (
     game_id INTEGER NOT NULL REFERENCES games(id),
     UNIQUE (venue_id, game_id)
 );
+
+CREATE TABLE wishlists (
+
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    member_id INTEGER NOT NULL REFERENCES members(id),
+    game_id INTEGER NOT NULL REFERENCES games(id),
+    UNIQUE (member_id, game_id)
+);
+
+CREATE TABLE preferred_venues (
+
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    member_id INTEGER NOT NULL REFERENCES members(id),
+    venue_id INTEGER NOT NULL REFERENCES venues(id),
+    UNIQUE (member_id, venue_id)
+);
+
+CREATE TABLE connections ( 
+
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    member_id_a INTEGER NOT NULL REFERENCES members(id),
+    member_id_b INTEGER NOT NULL REFERENCES members(id),
+    UNIQUE (member_id_a, member_id_b),
+    CHECK (member_id_a < member_id_b)
+);
