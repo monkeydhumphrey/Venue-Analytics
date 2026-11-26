@@ -68,7 +68,7 @@ view('partials/document-head', [
                             <span>~<?= e($item['play_time']) ?> min</span>
                             <span><?= e($item['players']) ?> players</span>
                         </div>
-                        <p class="wishlist-card__venue <?= $item['venue_is_featured'] ? 'is-featured' : 'is-unfeatured' ?>">
+                        <p class="wishlist-card__venue <?= e($item['venue_is_featured'] ? 'is-featured' : 'is-unfeatured' )?>">
                             <?= e($item['venue_text']) ?>
                         </p>
                         <a href="/find-a-player" class="wishlist-card__find">Find a Player →</a>
