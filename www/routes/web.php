@@ -28,3 +28,7 @@ $router->add("POST", "/admin/venues/:venue_id/featured", "admin/add-featured-gam
 $router->add("GET", "/admin/venues/:venue_id/featured/:game_id/remove", "admin/remove-featured-game.php")->restrict("/admin");
 
 $router->add("POST", "/admin", "admin/login.php");
+
+$router->add("GET", "/personal-dashboard", "app/dashboard.php");
+
+$router->add("GET", "/find-a-player", "app/find-a-player.php");
