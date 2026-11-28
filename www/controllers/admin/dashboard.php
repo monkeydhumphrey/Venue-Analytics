@@ -58,6 +58,7 @@ $plays_by_day = [
     'Sunday' => $day_counts['sunday']
 ];
 
+$max_day_plays = max($plays_by_day) ?: 1;
 
 // $top_games = [
 //     ['name' => 'Tetris', 'plays' => 120],
@@ -79,6 +80,8 @@ foreach ($top_games_raw as $row) {
     ];
 }
 
+$max_game_plays = !empty($top_games) ? max(array_column($top_games, 'plays')) : 1;
+
 view('admin/dashboard', [
     'page_title' => 'Dashboard',
     'plays_this_month' => $plays_this_month,
@@ -88,4 +91,7 @@ view('admin/dashboard', [
     'plays_by_day' => $plays_by_day,
     'top_games' => $top_games,
     'previous_login_message' => $previous_login_message,
+    'max_day_plays' => $max_day_plays,
+    'max_game_plays' => $max_game_plays,
 ]);
+    

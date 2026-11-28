@@ -48,20 +48,32 @@
         <div class="two-col">
             <div>
                 <h2>Plays by Day</h2>
-                <ul class="stat-list">
+                <div class="bar-chart">
                     <?php foreach ($plays_by_day as $day => $plays) { ?>
-                        <li><?= e($day) ?>: <?= e($plays) ?></li>
+                        <div class="bar-row">
+                            <span class="bar-label"><?= e($day) ?></span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: <?= e(round($plays / $max_day_plays * 100)) ?>%"></div>
+                            </div>
+                            <span class="bar-value"><?= e($plays) ?></span>
+                        </div>
                     <?php } ?>
-                </ul>
+                </div>
             </div>
 
             <div>
                 <h2>Top Games</h2>
-                <ul class="stat-list">
+                <div class="bar-chart">
                     <?php foreach ($top_games as $game) { ?>
-                        <li><?= e($game['name']) ?>: <?= e($game['plays']) ?></li>
+                        <div class="bar-row">
+                            <span class="bar-label"><?= e($game['name']) ?></span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: <?= e(round($game['plays'] / $max_game_plays * 100)) ?>%"></div>
+                            </div>
+                            <span class="bar-value"><?= e($game['plays']) ?></span>
+                        </div>
                     <?php } ?>
-                </ul>
+                </div>
             </div>
         </div>
 
