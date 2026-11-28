@@ -29,6 +29,6 @@ $router->add("GET", "/admin/venues/:venue_id/featured/:game_id/remove", "admin/r
 
 $router->add("POST", "/admin", "admin/login.php");
 
-$router->add("GET", "/personal-dashboard", "app/dashboard.php");
-
-$router->add("GET", "/find-a-player", "app/find-a-player.php");
+$router->add("POST", "/api/login", "api/login.php");
+$router->add("GET", "/api/member", "api/member.php");
+$router->add("GET", "/api/wishlist", "api/wishlist.php");

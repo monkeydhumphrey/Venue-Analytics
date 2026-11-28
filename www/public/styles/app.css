@@ -10,6 +10,10 @@
   --error-ink: #8a2c1b;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 * {
   box-sizing: border-box;
 }

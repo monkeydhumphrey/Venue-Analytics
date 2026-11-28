@@ -203,6 +203,57 @@ class DatabaseQueries
             ->fetch();
     }
 
+    public function find_member_by_identifier($identifier)
+    {
+        return $this->db_helper
+            ->run("SELECT * FROM members WHERE email = ? OR cellphone = ?", [$identifier, $identifier])
+            ->fetch();
+    }
+
+    public function find_member_by_id($id)
+    {
+        return $this->db_helper
+            ->run("SELECT * FROM members WHERE id = ?", [$id])
+            ->fetch();
+    }
+
+    public function preferred_venues_for_member($member_id)
+    {
+        return $this->db_helper->run(
+            "SELECT venues.id, venues.name
+         FROM preferred_venues
+         JOIN venues ON venues.id = preferred_venues.venue_id
+         WHERE preferred_venues.member_id = ?
+         ORDER BY venues.name",
+            [$member_id]
+        )->fetchAll();
+    }
+
+    public function wishlist_games_for_member($member_id)
+    {
+        return $this->db_helper->run(
+            "SELECT games.id, games.title, games.min_players, games.max_players, games.play_time_minutes
+         FROM wishlists
+         JOIN games ON games.id = wishlists.game_id
+         WHERE wishlists.member_id = ?
+         ORDER BY games.title",
+            [$member_id]
+        )->fetchAll();
+    }
+
+    public function preferred_venues_featuring_game($member_id, $game_id)
+    {
+        return $this->db_helper->run(
+            "SELECT venues.id, venues.name
+         FROM featured
+         JOIN venues ON venues.id = featured.venue_id
+         JOIN preferred_venues ON preferred_venues.venue_id = featured.venue_id
+         WHERE featured.game_id = ? AND preferred_venues.member_id = ?
+         ORDER BY venues.name",
+            [$game_id, $member_id]
+        )->fetchAll();
+    }
+
     public function record_administrator_login($id)
     {
         $now_utc = (new DateTime('now', new DateTimeZone('UTC')))->format('Y-m-d H:i:s');

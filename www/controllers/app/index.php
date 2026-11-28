@@ -7,7 +7,7 @@
 // Rule of thumb for the whole course: controllers decide WHAT to show,
 // views decide HOW it looks. Controllers don't echo markup.
 
-$page_title = "Board Game Social & Venue Tracker — Sign In";
+$page_title = "Board Game Social & Venue Tracker";
 
 view('app/index', [
     'page_title' => $page_title,

@@ -183,3 +183,14 @@ function redirect($location, $code = 302)
     // Make sure no code executes after this point in case browser has been told to ignore redirects.
     die();
 }
+
+// Sends a JSON response with the given HTTP status code, then stops
+// execution -- an API endpoint's equivalent of view().
+function json_response($data, $status = 200)
+{
+    http_response_code($status);
+    header('Content-Type: application/json');
+    echo json_encode($data);
+    die();
+}
+
