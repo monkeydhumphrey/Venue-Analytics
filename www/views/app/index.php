@@ -70,6 +70,8 @@ view('partials/document-head', [
                     <label for="add-game">Add a game</label>
                     <input id="add-game" type="text" placeholder="Start typing a title…">
                     <p class="add-game__hint">Matches appear once you've typed 3+ characters.</p>
+                    <div id="add-game-results" class="add-game__results"></div>
+                    <!-- Filled in by JS once /api/games responds. -->
                 </div>
 
                 <div id="wishlist-list">

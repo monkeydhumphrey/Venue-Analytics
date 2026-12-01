@@ -8,10 +8,41 @@ const sections = {
 };
 
 let currentMemberId = null;
+let currentWishlist = [];
 
 function showSection(name) {
     for (const key in sections) {
         sections[key].hidden = key !== name;
+    }
+}
+
+function wishlistCacheKey(memberId) {
+    return `wishlist:${memberId}`;
+}
+
+function saveWishlistCache(memberId, wishlist) {
+    try {
+        localStorage.setItem(wishlistCacheKey(memberId), JSON.stringify(wishlist));
+    } catch (error) {
+        console.error('Could not save wishlist cache:', error);
+    }
+}
+
+function loadWishlistCache(memberId) {
+    try {
+        const cached = localStorage.getItem(wishlistCacheKey(memberId));
+        return cached ? JSON.parse(cached) : null;
+    } catch (error) {
+        console.error('Could not read wishlist cache:', error);
+        return null;
+    }
+}
+
+function clearWishlistCache(memberId) {
+    try {
+        localStorage.removeItem(wishlistCacheKey(memberId));
+    } catch (error) {
+        console.error('Could not clear wishlist cache:', error);
     }
 }
 
@@ -72,6 +103,13 @@ function loadDashboard(memberId) {
         .then((member) => renderProfile(member))
         .catch((error) => console.error('Failed to load member:', error));
 
+    const cached = loadWishlistCache(memberId);
+
+    if (cached) {
+        currentWishlist = cached;
+        renderWishlist(cached);
+    }
+
     // async/await, for the wishlist.
     loadWishlist(memberId);
 }
@@ -79,7 +117,11 @@ function loadDashboard(memberId) {
 async function loadWishlist(memberId) {
     const response = await fetch(`/api/wishlist?member_id=${memberId}`);
     const wishlist = await response.json();
+
+    currentWishlist = wishlist;
     renderWishlist(wishlist);
+    saveWishlistCache(memberId, wishlist);
+
 }
 
 function initialsFor(fullName) {
@@ -152,6 +194,7 @@ function renderWishlist(wishlist) {
 function buildWishlistCard(item) {
     const article = document.createElement('article');
     article.className = 'wishlist-card';
+    article.dataset.gameId = item.id;
 
     const top = document.createElement('div');
     top.className = 'wishlist-card__top';
@@ -163,6 +206,7 @@ function buildWishlistCard(item) {
     const removeButton = document.createElement('button');
     removeButton.type = 'button';
     removeButton.className = 'wishlist-card__remove';
+    removeButton.dataset.gameId = item.id;
     removeButton.setAttribute('aria-label', `Remove ${item.title} from wishlist`);
     removeButton.textContent = '×';
     // Wiring this up is WK-10's job.
@@ -190,22 +234,141 @@ function buildWishlistCard(item) {
     const findButton = document.createElement('button');
     findButton.type = 'button';
     findButton.className = 'wishlist-card__find';
+    findButton.dataset.gameId = item.id;
+    findButton.dataset.gameTitle = item.title;
+
     findButton.textContent = 'Find a Player →';
-    findButton.addEventListener('click', () => {
-        document.getElementById('find-player-game').textContent = item.title;
-        showSection('findPlayer');
-        // Actually fetching players for this game is WK-11's job.
-    });
 
     article.append(top, meta, venueText, findButton);
 
     return article;
 }
 
+// ---------- Wishlist: remove + find-player (Event Delegation) ----------
+
+document.getElementById('wishlist-list').addEventListener('click', async (event) => {
+    const removeButton = event.target.closest('.wishlist-card__remove');
+
+    if (removeButton) {
+        const gameId = removeButton.dataset.gameId;
+
+        const response = await fetch(`/api/wishlist/${gameId}?member_id=${currentMemberId}`, {
+            method: 'DELETE',
+        });
+
+        if (!response.ok) {
+            console.error('Failed to remove game from wishlist.');
+            return;
+        }
+
+        currentWishlist = currentWishlist.filter((item) => String(item.id) !== String(gameId));
+        saveWishlistCache(currentMemberId, currentWishlist);
+
+        removeButton.closest('.wishlist-card').remove();
+        return;
+    }
+
+    const findButton = event.target.closest('.wishlist-card__find');
+
+    if (findButton) {
+        document.getElementById('find-player-game').textContent = findButton.dataset.gameTitle;
+        showSection('findPlayer');
+        // Actually fetching players for this game is WK-11's job.
+    }
+});
+
+// ---------- Add a game: search (debounced) ----------
+
+const addGameInput = document.getElementById('add-game');
+const addGameResults = document.getElementById('add-game-results');
+let searchDebounce = null;
+
+addGameInput.addEventListener('input', () => {
+    clearTimeout(searchDebounce);
+
+    const term = addGameInput.value.trim();
+
+    if (term.length < 3) {
+        addGameResults.textContent = '';
+        return;
+    }
+
+    searchDebounce = setTimeout(() => searchGames(term), 250);
+});
+
+async function searchGames(term) {
+    const response = await fetch(`/api/games?search=${encodeURIComponent(term)}`);
+    const games = await response.json();
+
+    renderGameResults(games);
+}
+
+function renderGameResults(games) {
+    addGameResults.textContent = '';
+
+    const wishlistIds = currentWishlist.map((item) => String(item.id));
+
+    for (const game of games) {
+        if (wishlistIds.includes(String(game.id))) {
+            continue;
+        }
+
+        const result = document.createElement('button');
+        result.type = 'button';
+        result.className = 'add-game__result';
+        result.dataset.gameId = game.id;
+
+        const title = document.createElement('span');
+        title.textContent = game.title;
+
+        const addLabel = document.createElement('span');
+        addLabel.className = 'add-game__result-add';
+        addLabel.textContent = 'Add';
+
+        result.append(title, addLabel);
+        addGameResults.append(result);
+    }
+}
+
+// ---------- Add a game: add to wishlist (Event Delegation) ----------
+
+addGameResults.addEventListener('click', async (event) => {
+    const button = event.target.closest('.add-game__result');
+
+    if (!button) {
+        return;
+    }
+
+    const gameId = button.dataset.gameId;
+
+    const response = await fetch('/api/wishlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ member_id: currentMemberId, game_id: gameId }),
+    });
+
+    const item = await response.json();
+
+    if (!response.ok) {
+        console.error('Failed to add game to wishlist:', item.error);
+        return;
+    }
+
+    currentWishlist.push(item);
+    saveWishlistCache(currentMemberId, currentWishlist);
+
+    document.getElementById('wishlist-list').append(buildWishlistCard(item));
+
+    addGameInput.value = '';
+    addGameResults.textContent = '';
+});
+
 // ---------- Logout ----------
 
 document.getElementById('logout-button').addEventListener('click', () => {
+    clearWishlistCache(currentMemberId);
     currentMemberId = null;
+    currentWishlist = [];
     loginForm.reset();
     loginError.hidden = true;
     showSection('login');

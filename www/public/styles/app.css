@@ -339,6 +339,38 @@ button {
   color: var(--muted);
 }
 
+.add-game__results {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.add-game__result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.add-game__result:hover {
+  border-color: var(--accent);
+}
+
+.add-game__result-add {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
 .wishlist-card {
   background: var(--card);
   border: 1px solid var(--border);

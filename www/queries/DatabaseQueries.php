@@ -264,4 +264,43 @@ class DatabaseQueries
             [$now_utc, $id]
         );
     }
+
+    public function search_games($search_term)
+    {
+        return $this->db_helper->run(
+            "SELECT id, title, min_players, max_players, play_time_minutes
+         FROM games
+         WHERE title LIKE ?
+         ORDER BY title
+         LIMIT 10",
+            [$search_term . '%']
+        )->fetchAll();
+    }
+
+    public function find_game_by_id($id)
+    {
+        return $this->db_helper
+            ->run(
+                "SELECT id, title, min_players, max_players, play_time_minutes
+             FROM games WHERE id = ?",
+                [$id]
+            )
+            ->fetch();
+    }
+
+    public function add_to_wishlist($member_id, $game_id)
+    {
+        $this->db_helper->run(
+            "INSERT OR IGNORE INTO wishlists (member_id, game_id) VALUES (?, ?)",
+            [$member_id, $game_id]
+        );
+    }
+
+    public function remove_from_wishlist($member_id, $game_id)
+    {
+        $this->db_helper->run(
+            "DELETE FROM wishlists WHERE member_id = ? AND game_id = ?",
+            [$member_id, $game_id]
+        );
+    }
 }
