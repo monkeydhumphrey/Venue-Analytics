@@ -11,7 +11,7 @@
 }
 
 [hidden] {
-    display: none !important;
+  display: none !important;
 }
 
 * {
@@ -206,6 +206,16 @@ button {
   font-weight: 600;
   text-decoration: none;
   flex-shrink: 0;
+}
+
+.log-play-confirmation {
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
 }
 
 .profile-card {
@@ -427,10 +437,20 @@ button {
   color: #a35a3a;
 }
 
-.wishlist-card__find {
+.wishlist-card__actions {
+  display: flex;
+  gap: 16px;
+}
+
+.wishlist-card__find,
+.wishlist-card__log {
   font-size: 13px;
   font-weight: 600;
-  text-decoration: none;
+  color: var(--accent);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
 .log-play-trigger {
@@ -534,6 +554,23 @@ button {
   border-radius: 8px;
   font-size: 14px;
   text-align: center;
+}
+
+.log-dialog__add-player {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.log-dialog__add-player-button {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .log-dialog__actions {

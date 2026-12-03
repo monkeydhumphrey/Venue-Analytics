@@ -303,4 +303,64 @@ class DatabaseQueries
             [$member_id, $game_id]
         );
     }
+
+    public function connections_with_game_status($member_id, $game_id)
+    {
+        return $this->db_helper->run(
+            "SELECT members.id, members.full_name, members.email, members.cellphone,
+                members.preferred_contact_method,
+                EXISTS (
+                    SELECT 1 FROM wishlists
+                    WHERE wishlists.member_id = members.id AND wishlists.game_id = ?
+                ) AS wants_game
+         FROM connections
+         JOIN members ON members.id = CASE
+             WHEN connections.member_id_a = ? THEN connections.member_id_b
+             ELSE connections.member_id_a
+         END
+         WHERE connections.member_id_a = ? OR connections.member_id_b = ?
+         ORDER BY members.full_name",
+            [$game_id, $member_id, $member_id, $member_id]
+        )->fetchAll();
+    }
+
+    public function venues_featuring_game($game_id)
+    {
+        return $this->db_helper->run(
+            "SELECT venues.id, venues.name
+         FROM featured
+         JOIN venues ON venues.id = featured.venue_id
+         WHERE featured.game_id = ?
+         ORDER BY venues.name",
+            [$game_id]
+        )->fetchAll();
+    }
+
+    public function create_play_with_scores($game_id, $venue_id, $date, $scores)
+    {
+        $this->db_helper->run("BEGIN");
+
+        try {
+            $this->db_helper->run(
+                "INSERT INTO plays (game_id, venue_id, date) VALUES (?, ?, ?)",
+                [$game_id, $venue_id, $date]
+            );
+
+            $play_id = $this->db_helper->run("SELECT last_insert_rowid() AS id")->fetch()['id'];
+
+            foreach ($scores as $score) {
+                $this->db_helper->run(
+                    "INSERT INTO scores (play_id, member_id, score) VALUES (?, ?, ?)",
+                    [$play_id, $score['member_id'], $score['score']]
+                );
+            }
+
+            $this->db_helper->run("COMMIT");
+
+            return $play_id;
+        } catch (Exception $e) {
+            $this->db_helper->run("ROLLBACK");
+            throw $e;
+        }
+    }
 }

@@ -83,7 +83,9 @@ CREATE TABLE members (
     email     TEXT NOT NULL UNIQUE,
     cellphone TEXT, 
     current_plan TEXT NOT NULL,
-    date_of_enrollment TEXT NOT NULL
+    date_of_enrollment TEXT NOT NULL,
+    preferred_contact_method TEXT NOT NULL DEFAULT 'email'
+        CHECK (preferred_contact_method IN ('email', 'cellphone'))
   
 );
 

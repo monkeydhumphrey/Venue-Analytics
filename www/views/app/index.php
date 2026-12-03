@@ -22,11 +22,11 @@ view('partials/document-head', [
 
             <header class="login-hero">
                 <div class="login-hero__mark">BG</div>
-                <p class="login-hero__name">Board Game Social &amp; Venue Tracker</p>
+                <h1 class="login-hero__name">Board Game Social &amp; Venue Tracker</h1>
                 <p class="login-hero__sub">Member sign in</p>
             </header>
 
-            <main class="login-card">
+            <div class="login-card">
 
                 <div class="method-toggle" role="group" aria-label="Sign in method">
                     <button type="button" class="method-toggle__option is-active">Email</button>
@@ -48,7 +48,7 @@ view('partials/document-head', [
                     Only existing members can sign in here — there's no sign-up on this page.
                 </p>
 
-            </main>
+            </div>
 
         </section>
 
@@ -58,6 +58,8 @@ view('partials/document-head', [
                 <h1 class="dashboard__brand">Board Game Social &amp; Venue Tracker</h1>
                 <button type="button" class="dashboard__logout" id="logout-button">Log Out</button>
             </header>
+
+            <p id="log-play-confirmation" class="log-play-confirmation" hidden></p>
 
             <div class="profile-card" id="profile-card">
                 <!-- Filled in by JS once /api/member responds. -->
@@ -79,47 +81,51 @@ view('partials/document-head', [
                 </div>
             </section>
 
-            <button type="button" class="log-play-trigger">
-                Log a Play
-            </button>
-
             <dialog id="log-a-play" class="log-dialog">
-                <form method="dialog" class="log-dialog__form">
+                <form id="log-play-form" class="log-dialog__form">
                     <div class="log-dialog__header">
                         <span class="log-dialog__title">Log a Play</span>
-                        <button type="submit" class="log-dialog__close" aria-label="Close">×</button>
+                        <button type="submit" value="close" class="log-dialog__close" aria-label="Close">×</button>
                     </div>
+
+                    <input type="hidden" id="log-game-id">
 
                     <div class="log-dialog__field">
                         <label for="log-game">Game</label>
-                        <input type="text" id="log-game" class="log-dialog__static" value="Catan" readonly>
+                        <input type="text" id="log-game" class="log-dialog__static" readonly>
                     </div>
 
                     <div class="log-dialog__field">
                         <label for="log-venue">Venue</label>
-                        <input type="text" id="log-venue" class="log-dialog__static" value="The Gilded Meeple Cafe" readonly>
+                        <select id="log-venue" class="log-dialog__static"></select>
                     </div>
 
                     <div class="log-dialog__field">
                         <label for="log-date">Date</label>
-                        <input type="text" id="log-date" class="log-dialog__static" value="2026-11-26" readonly>
+                        <input type="date" id="log-date" class="log-dialog__static">
                     </div>
 
                     <div class="log-dialog__players">
                         <span class="log-dialog__players-label">Players &amp; scores</span>
+
                         <div class="log-dialog__player-row">
-                            <span>Alexandra Chen (you)</span>
-                            <input type="number" value="142" class="log-dialog__score">
+                            <span id="log-player-you-name">You</span>
+                            <input type="number" id="log-score-you" class="log-dialog__score">
                         </div>
-                        <div class="log-dialog__player-row">
-                            <span>Jordan Blake</span>
-                            <input type="number" value="118" class="log-dialog__score">
+
+                        <div id="log-player-rows">
+                            <!-- Additional players get added here as rows. -->
+                        </div>
+
+                        <div class="log-dialog__add-player">
+                            <select id="log-player-select" class="log-dialog__static"></select>
+                            <button type="button" id="log-player-add" class="log-dialog__add-player-button">Add</button>
                         </div>
                     </div>
 
                     <div class="log-dialog__actions">
-                        <button type="submit" class="log-dialog__cancel">Cancel</button>
-                        <button type="submit" class="log-dialog__save">Save Play</button>
+                        <button type="submit" value="cancel" class="log-dialog__cancel">Cancel</button>
+                        <button type="submit" value="save" class="log-dialog__save">Save Play</button>
                     </div>
 
                     <p class="log-dialog__note">
