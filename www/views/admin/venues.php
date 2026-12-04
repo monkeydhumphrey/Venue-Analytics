@@ -54,7 +54,7 @@
                                 <form method="POST" action="/admin/venues/<?= e($venue['id']) ?>/featured">
                                     <label>
                                         Add a featured game:
-                                        <select name="game_id" required>
+                                        <select name="game_id">
                                             <option value="" disabled selected>Select a game&hellip;</option>
 
                                             <?php foreach ($all_games as $game) { ?>

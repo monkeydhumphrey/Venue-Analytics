@@ -31,16 +31,19 @@
             </select>
         </label>
 
-        <label>
-            Sort by name:
-            <select name="sort">
-                <option value="ASC" <?= e($selected_sort === 'ASC' ? 'selected' : '') ?>>A-Z</option>
-                <option value="DESC" <?= e($selected_sort === 'DESC' ? 'selected' : '') ?>>Z-A</option>
-            </select>
-        </label>
-
         <button type="submit">Apply</button>
     </form>
+
+    <p class="sort-links">
+        Sort by name:
+        <?php if ($selected_sort === 'ASC') { ?>
+            <strong>A-Z</strong> |
+            <a href="/admin/members?plan=<?= e($selected_plan ?? '') ?>&sort=DESC">Z-A</a>
+        <?php } else { ?>
+            <a href="/admin/members?plan=<?= e($selected_plan ?? '') ?>&sort=ASC">A-Z</a> |
+            <strong>Z-A</strong>
+        <?php } ?>
+    </p>
 
     <nav>
         <ul>

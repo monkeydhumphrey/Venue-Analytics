@@ -316,14 +316,28 @@ function buildPlayerCard(player) {
   name.className = "player-card__name";
   name.textContent = player.full_name;
 
+  const email = document.createElement("span");
+  email.className = "player-card__prefers";
+  email.textContent = `Email: ${player.email}`;
+
+  const cell = document.createElement("span");
+  cell.className = "player-card__prefers";
+  cell.textContent = `Cell: ${player.cellphone || "Not Provided"}`;
+
   const prefers = document.createElement("span");
   prefers.className = "player-card__prefers";
   prefers.textContent =
     player.preferred_contact_method === "cellphone"
-      ? `Prefers: ${player.cellphone}`
-      : `Prefers: ${player.email}`;
+      ? "Prefers: Cell Number"
+      : "Prefers: Email";
 
-  identity.append(name, prefers);
+  const venues = document.createElement("span");
+  venues.className = "player-card__prefers";
+  venues.textContent = player.preferred_venue_names
+    ? `Preferred venues: ${player.preferred_venue_names}`
+    : "No preferred venues";
+
+  identity.append(name, email, cell, prefers, venues);
   row.append(avatar, identity);
   article.append(row);
 
@@ -488,19 +502,24 @@ document
   });
 
 function showPlayConfirmation(scores) {
-  const winner = scores.reduce((best, current) =>
-    current.score > best.score ? current : best,
-  );
+  const topScore = Math.max(...scores.map((s) => s.score));
+  const winners = scores.filter((s) => s.score === topScore);
 
-  const winnerName =
-    winner.member_id === currentMemberId
+  const names = winners.map((entry) =>
+    entry.member_id === currentMemberId
       ? "You"
       : (logPlayConnections.find(
-          (c) => String(c.id) === String(winner.member_id),
-        )?.full_name ?? "Someone");
+          (c) => String(c.id) === String(entry.member_id),
+        )?.full_name ?? "Someone"),
+  );
+
+  const winnerText =
+    names.length === 1
+      ? names[0]
+      : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
 
   const confirmation = document.querySelector("#log-play-confirmation");
-  confirmation.textContent = `${winnerName} won with ${winner.score} points.`;
+  confirmation.textContent = `${winnerText} won with ${topScore} points.`;
   confirmation.hidden = false;
 
   setTimeout(() => {

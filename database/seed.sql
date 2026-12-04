@@ -1836,7 +1836,8 @@ INSERT INTO featured (venue_id, game_id) VALUES
     (97, 163),
     (99, 40),
     (99, 118),
-    (100, 156);
+    (100, 156),
+    (56, 28);
 
 INSERT INTO wishlists (member_id, game_id) VALUES
     (1, 7),
@@ -2124,7 +2125,8 @@ INSERT INTO wishlists (member_id, game_id) VALUES
     (100, 160),
     (100, 145),
     (100, 26),
-    (100, 19);
+    (100, 19),
+    (97, 164);
     
 INSERT INTO preferred_venues (member_id, venue_id) VALUES
     (1, 28),

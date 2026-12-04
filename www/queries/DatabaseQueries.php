@@ -308,18 +308,22 @@ class DatabaseQueries
     {
         return $this->db_helper->run(
             "SELECT members.id, members.full_name, members.email, members.cellphone,
-                members.preferred_contact_method,
-                EXISTS (
-                    SELECT 1 FROM wishlists
-                    WHERE wishlists.member_id = members.id AND wishlists.game_id = ?
-                ) AS wants_game
-         FROM connections
-         JOIN members ON members.id = CASE
-             WHEN connections.member_id_a = ? THEN connections.member_id_b
-             ELSE connections.member_id_a
-         END
-         WHERE connections.member_id_a = ? OR connections.member_id_b = ?
-         ORDER BY members.full_name",
+            members.preferred_contact_method,
+            EXISTS (
+                SELECT 1 FROM wishlists
+                WHERE wishlists.member_id = members.id AND wishlists.game_id = ?
+            ) AS wants_game,
+            GROUP_CONCAT(venues.name, ', ') AS preferred_venue_names
+     FROM connections
+     JOIN members ON members.id = CASE
+         WHEN connections.member_id_a = ? THEN connections.member_id_b
+         ELSE connections.member_id_a
+     END
+     LEFT JOIN preferred_venues ON preferred_venues.member_id = members.id
+     LEFT JOIN venues ON venues.id = preferred_venues.venue_id
+     WHERE connections.member_id_a = ? OR connections.member_id_b = ?
+     GROUP BY members.id
+     ORDER BY members.full_name",
             [$game_id, $member_id, $member_id, $member_id]
         )->fetchAll();
     }

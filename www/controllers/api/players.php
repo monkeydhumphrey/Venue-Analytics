@@ -24,6 +24,7 @@ json_response([
             'cellphone' => $connection['cellphone'],
             'preferred_contact_method' => $connection['preferred_contact_method'],
             'wants_game' => (bool) $connection['wants_game'],
+            'preferred_venue_names' => $connection['preferred_venue_names'],
         ];
     }, $connections),
     'venues' => $venues,
