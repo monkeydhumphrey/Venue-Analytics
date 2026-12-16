@@ -108,10 +108,11 @@ function loadDashboard(memberId) {
   if (cached) {
     currentWishlist = cached;
     renderWishlist(cached);
-  }
+  } else {
 
-  // async/await, for the wishlist.
-  loadWishlist(memberId);
+    // async/await, for the wishlist.
+    loadWishlist(memberId);
+  }
 }
 
 async function loadWishlist(memberId) {
@@ -509,8 +510,8 @@ function showPlayConfirmation(scores) {
     entry.member_id === currentMemberId
       ? "You"
       : (logPlayConnections.find(
-          (c) => String(c.id) === String(entry.member_id),
-        )?.full_name ?? "Someone"),
+        (c) => String(c.id) === String(entry.member_id),
+      )?.full_name ?? "Someone"),
   );
 
   const winnerText =
